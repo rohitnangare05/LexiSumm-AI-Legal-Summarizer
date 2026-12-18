@@ -1,0 +1,16 @@
+flask
+pymongo
+werkzeug
+transformers
+torch
+docx2txt
+PyPDF2
+sumy
+datasets
+evaluate
+numpy
+pandas
+matplotlib
+seaborn
+nltk
+tqdm

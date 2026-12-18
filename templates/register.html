@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - LexiSumm AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define the primary monochrome button styling */
+        .btn-primary {
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #1f2937; /* Very dark gray on hover */
+        }
+        /* Style for the link/anchor tags */
+        .text-link {
+            color: #4b5563; /* Medium gray for links */
+            transition: color 0.3s ease;
+        }
+        .text-link:hover {
+            color: #1f2937; /* Darker gray on hover */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 min-h-screen flex items-center justify-center">
+
+<div class="max-w-md w-full px-4">
+    <div class="bg-white p-8 sm:p-10 rounded-xl shadow-2xl border border-gray-100">
+
+        <div class="flex flex-col items-center mb-6">
+            <svg class="w-10 h-10 text-gray-900 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21h-2a2 2 0 01-2-2v-3m0 0V8m0 4h.01M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2h2m0 0h4m-4 0v-4m4 4v-4m0 0V7a3 3 0 00-3-3H9a3 3 0 00-3 3v1m0 0H4m16 0h-4m4 0a3 3 0 00-3-3h-2a3 3 0 00-3 3v1m0 0h-2"></path></svg>
+            <h2 class="text-3xl font-extrabold text-gray-900">Create an Account</h2>
+            <p class="text-gray-500 text-sm mt-1">Start simplifying legal documents today</p>
+        </div>
+
+        {% if error %}
+        <p class="text-red-700 bg-red-100 p-3 rounded mb-4 text-sm font-medium text-center border border-red-300">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" class="space-y-4">
+            
+            <div>
+                <label for="fullname" class="sr-only">Full Name</label>
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-gray-500 focus:border-gray-500 placeholder-gray-400"
+                    id="fullname" type="text" name="fullname" placeholder="Full Name" required>
+            </div>
+            
+            <div>
+                <label for="email" class="sr-only">Email</label>
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-gray-500 focus:border-gray-500 placeholder-gray-400"
+                    id="email" type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div>
+                <label for="password" class="sr-only">Password</label>
+                <input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-gray-500 focus:border-gray-500 placeholder-gray-400"
+                    id="password" type="password" name="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="w-full bg-gray-700 text-white p-3 rounded-lg font-bold shadow-md btn-primary hover:bg-gray-900 transition duration-300 uppercase tracking-wide">
+                Register
+            </button>
+            
+            <p class="text-center mt-4 text-sm text-gray-600">
+                Already have an account? 
+                <a class="text-link font-semibold hover:underline" href="/login">Login Here</a>
+            </p>
+        </form>
+    </div>
+    
+    <div class="text-center mt-6 text-gray-500 text-xs">
+        &copy; 2025 LexiSumm AI.
+    </div>
+</div>
+
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const passwordInput = document.getElementById("password");
+
+    // Create UI box
+    const validationBox = document.createElement("div");
+    validationBox.className = "mt-3 p-3 border rounded-lg bg-gray-50 text-sm";
+
+    validationBox.innerHTML = `
+        <p class="font-semibold mb-2 text-gray-700">Password must include:</p>
+        <ul class="space-y-1">
+            <li id="v-length" class="flex items-center text-gray-600">❌ At least 8 characters</li>
+            <li id="v-upper" class="flex items-center text-gray-600">❌ One uppercase letter (A–Z)</li>
+            <li id="v-lower" class="flex items-center text-gray-600">❌ One lowercase letter (a–z)</li>
+            <li id="v-number" class="flex items-center text-gray-600">❌ One number (0–9)</li>
+            <li id="v-special" class="flex items-center text-gray-600">❌ One special character (!@#$%)</li>
+        </ul>
+    `;
+    
+    passwordInput.insertAdjacentElement("afterend", validationBox);
+
+    const rules = {
+        length: document.getElementById("v-length"),
+        upper: document.getElementById("v-upper"),
+        lower: document.getElementById("v-lower"),
+        number: document.getElementById("v-number"),
+        special: document.getElementById("v-special"),
+    };
+
+    const submitBtn = document.querySelector("button[type='submit']");
+
+    function updateRule(ruleElement, isValid) {
+        if (isValid) {
+            ruleElement.textContent = "✔ " + ruleElement.textContent.slice(2);
+            ruleElement.classList.remove("text-gray-600");
+            ruleElement.classList.add("text-green-600", "font-medium");
+        } else {
+            ruleElement.textContent = "❌ " + ruleElement.textContent.slice(2);
+            ruleElement.classList.remove("text-green-600", "font-medium");
+            ruleElement.classList.add("text-gray-600");
+        }
+    }
+
+    passwordInput.addEventListener("input", () => {
+        const value = passwordInput.value;
+
+        const validations = {
+            length: value.length >= 8,
+            upper: /[A-Z]/.test(value),
+            lower: /[a-z]/.test(value),
+            number: /[0-9]/.test(value),
+            special: /[!@#$%^&*(),.?":{}|<>]/.test(value),
+        };
+
+        updateRule(rules.length, validations.length);
+        updateRule(rules.upper, validations.upper);
+        updateRule(rules.lower, validations.lower);
+        updateRule(rules.number, validations.number);
+        updateRule(rules.special, validations.special);
+
+        // Disable button until all rules pass
+        const allValid = Object.values(validations).every(v => v === true);
+        submitBtn.disabled = !allValid;
+
+        if (!allValid) {
+            submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+        } else {
+            submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        }
+    });
+});
+</script>
+
+</html>

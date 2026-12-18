@@ -1,0 +1,41 @@
+# Python environment
+venv/
+__pycache__/
+*.pyc
+
+# Private database and credentials
+.env
+*.db
+instance/
+
+# Uploaded documents
+uploads/
+*.pdf
+*.docx
+*.doc
+
+# Generated summaries and outputs
+summaries/
+legal_summarization_outputs/
+
+# Large model files
+*.h5
+*.pkl
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Datasets
+dataset_preview.csv
+model/dataset.csv
+
+# Temporary files
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary plots and documents
+plots/
